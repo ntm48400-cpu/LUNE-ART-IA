@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>LUNAR AI 3.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">L</div>
+      <div><b>LUNAR</b><small>NEURAL SYSTEM 3.0</small></div>
+      <button class="icon-btn close-sidebar" id="closeSidebar">×</button>
+    </div>
+
+    <button class="new-chat" id="newChat">＋ Nouvelle conversation</button>
+
+    <div class="side-label">ESPACE DE TRAVAIL</div>
+    <button class="nav active" data-page="chat">◈ <span>Neural Chat</span></button>
+    <button class="nav" data-page="code">⌘ <span>Code Lab</span></button>
+    <button class="nav" data-page="study">▤ <span>Academy</span></button>
+    <button class="nav" data-page="writer">✎ <span>Writer Studio</span></button>
+    <button class="nav" data-page="calculator">＋ <span>Calculatrice</span></button>
+    <button class="nav" data-page="knowledge">⌕ <span>Knowledge Base</span></button>
+
+    <div class="side-label">HISTORIQUE</div>
+    <div id="history" class="history"></div>
+
+    <div class="sidebar-bottom">
+      <button class="nav" id="themeToggle">◐ <span>Changer le thème</span></button>
+      <div class="profile">
+        <div class="avatar">L</div>
+        <div><b>LUNAR USER</b><small>LOCAL WORKSPACE</small></div>
+        <span class="online"></span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+      <div class="breadcrumb">LUNAR <span>/</span> <b id="pageName">NEURAL CHAT</b></div>
+      <div class="top-actions">
+        <span class="status"><i></i> LOCAL SYSTEM</span>
+        <button class="icon-btn" id="exportBtn" title="Exporter">⇩</button>
+      </div>
+    </header>
+
+    <section class="page active-page" id="chatPage">
+      <div class="chat-heading">
+        <div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div>
+        <h1>Que pouvons-nous<br><span>construire ?</span></h1>
+        <p>Ton espace de travail intelligent, directement dans ton navigateur.</p>
+      </div>
+
+      <div class="mode-row">
+        <button class="mode selected" data-mode="assistant">◈ Assistant</button>
+        <button class="mode" data-mode="code">⌘ Developer</button>
+        <button class="mode" data-mode="study">▤ Study</button>
+        <button class="mode" data-mode="writer">✎ Writer</button>
+      </div>
+
+      <div class="suggestions" id="suggestions">
+        <button class="suggestion" data-prompt="Explique-moi comment fonctionne JavaScript."><b>⌘</b><span>Apprendre à coder<small>Comprendre JavaScript</small></span></button>
+        <button class="suggestion" data-prompt="Crée une fiche de révision sur la Révolution française."><b>▤</b><span>Créer une fiche<small>Réviser efficacement</small></span></button>
+        <button class="suggestion" data-prompt="Donne-moi des idées de projets HTML CSS JavaScript."><b>✧</b><span>Créer un projet<small>Développer une idée</small></span></button>
+        <button class="suggestion" data-prompt="Résume ce texte : "><b>≡</b><span>Résumer un texte<small>Aller à l'essentiel</small></span></button>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="composer-wrap">
+        <div class="attachment" id="attachment"></div>
+        <div class="composer">
+          <textarea id="prompt" rows="1" placeholder="Écris ton message à LUNAR..."></textarea>
+          <div class="composer-tools">
+            <label class="attach-btn" for="fileInput">＋ Fichier</label>
+            <input type="file" id="fileInput" accept=".txt,.md,.js,.html,.css,.json,.py,.csv">
+            <span class="composer-hint">Entrée pour envoyer · Maj + Entrée pour sauter une ligne</span>
+            <button id="sendBtn" class="send-btn">↑</button>
+          </div>
+        </div>
+        <p class="disclaimer">Moteur local · Vérifie les informations importantes.</p>
+      </div>
+    </section>
+
+    <section class="page tool-page" id="codePage">
+      <div class="eyebrow">DEVELOPMENT ENVIRONMENT</div>
+      <h1>Code <span>Lab.</span></h1>
+      <p class="muted">Génère des exemples et découvre la programmation.</p>
+      <div class="panel">
+        <label>LANGAGE</label>
+        <select id="codeLanguage">
+          <option>HTML</option><option>CSS</option>
+          <option>JavaScript</option><option>Python</option><option>SQL</option>
+        </select>
+        <label>QUE VEUX-TU CRÉER ?</label>
+        <textarea id="codeRequest" placeholder="Exemple : une carte avec un bouton animé..."></textarea>
+        <button class="primary-btn" id="generateCode">Générer le code →</button>
+        <pre class="code-output"><code id="codeOutput">// Ton code apparaîtra ici.</code></pre>
+        <button class="secondary-btn" id="copyCode">Copier le code</button>
+      </div>
+    </section>
+
+    <section class="page tool-page" id="studyPage">
+      <div class="eyebrow">LEARNING CENTER</div>
+      <h1>Lunar <span>Academy.</span></h1>
+      <p class="muted">Fabrique des fiches et entraîne-toi avec des quiz.</p>
+      <div class="panel">
+        <label>SUJET À RÉVISER</label>
+        <input id="studyTopic" placeholder="Exemple : les fractions">
+        <button class="primary-btn" id="makeSheet">Créer une fiche →</button>
+        <div id="studyOutput" class="output-area">Ta fiche apparaîtra ici.</div>
+        <div class="divider"></div>
+        <label>QUIZ RAPIDE</label>
+        <button class="secondary-btn" id="startQuiz">Lancer un quiz</button>
+        <div id="quizArea"></div>
+      </div>
+    </section>
+
+    <section class="page tool-page" id="writerPage">
+      <div class="eyebrow">CREATIVE WORKSPACE</div>
+      <h1>Writer <span>Studio.</span></h1>
+      <p class="muted">Organise tes idées et travaille tes textes.</p>
+      <div class="panel">
+        <label>TON TEXTE</label>
+        <textarea id="writerInput" class="large-input" placeholder="Colle ou écris ton texte ici..."></textarea>
+        <div class="button-row">
+          <button class="primary-btn" id="summarize">Résumer</button>
+          <button class="secondary-btn" id="correctText">Corriger</button>
+        </div>
+        <div id="writerOutput" class="output-area">Le résultat apparaîtra ici.</div>
+      </div>
+    </section>
+
+    <section class="page tool-page" id="calculatorPage">
+      <div class="eyebrow">UTILITY MODULE</div>
+      <h1>Calcula<span>tor.</span></h1>
+      <div class="calculator">
+        <div id="calcDisplay">0</div>
+        <div class="calc-grid">
+          <button data-calc="C">C</button><button data-calc="(">(</button><button data-calc=")">)</button><button class="operator" data-calc="/">÷</button>
+          <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button class="operator" data-calc="*">×</button>
+          <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button class="operator" data-calc="-">−</button>
+          <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button class="operator" data-calc="+">+</button>
+          <button data-calc="0">0</button><button data-calc=".">.</button><button data-calc="DEL">⌫</button><button class="equals" data-calc="=">=</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page tool-page" id="knowledgePage">
+      <div class="eyebrow">LOCAL KNOWLEDGE</div>
+      <h1>Knowledge <span>Base.</span></h1>
+      <p class="muted">Explore les connaissances intégrées au moteur LUNAR.</p>
+      <div class="panel">
+        <input id="knowledgeSearch" placeholder="Rechercher : HTML, CSS, histoire...">
+        <div id="knowledgeResults" class="output-area">Essaie : JavaScript, HTML, CSS, Python ou SQL.</div>
+      </div>
+    </section>
+
+    <footer class="footer">LUNAR AI <span>3.0 NEURAL SYSTEM</span> · BUILT FOR EXPLORATION</footer>
+  </main>
+</div>
+
+<script src="database.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
